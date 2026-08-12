@@ -1,0 +1,186 @@
+<title>Programa IA · Club de Industriales</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --ink:#0b0e17;--panel:#141a2b;--panel2:#1b2236;--line:#2a3350;--line2:#3a4666;
+    --tx:#eef2fb;--mut:#aab3c9;--faint:#6b7490;
+    --blue:#1f6dff;--mag:#e0269a;--cyan:#18c3d8;--gold:#ffb454;
+    --radius:16px;--mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+    --sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--tx);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(1100px 600px at 85% -8%,rgba(224,38,154,.18),transparent 58%),radial-gradient(900px 600px at 0% 106%,rgba(24,195,216,.14),transparent 55%);background-attachment:fixed}
+  .ribbon{height:8px;display:flex;position:sticky;top:0;z-index:30}
+  .ribbon i{flex:1}.ribbon i:nth-child(1){background:var(--blue)}.ribbon i:nth-child(2){background:var(--mag)}.ribbon i:nth-child(3){background:var(--cyan)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{line-height:1.08;letter-spacing:-.01em}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:700}
+  .grad{background:linear-gradient(90deg,var(--mag),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+  header{padding:48px 0 12px}
+  .brand{font-size:1.5rem;font-weight:800}.brand span{color:var(--mag)}
+  .host{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .hero{padding:26px 0 40px}
+  .hero .eyebrow{color:var(--cyan)}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;margin:16px 0 18px}
+  .hero p{font-size:1.15rem;color:var(--mut);max-width:640px}
+
+  .count{display:flex;gap:14px;margin:30px 0 6px;flex-wrap:wrap}
+  .cell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 20px;text-align:center;min-width:92px}
+  .cell .n{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+  .cell .l{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+  .whenline{font-family:var(--mono);font-size:.8rem;color:var(--cyan);margin-top:16px}
+
+  section{padding:40px 0}
+  .sh{margin-bottom:24px}
+  .sh h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;margin-top:8px}
+  .sh .eyebrow{color:var(--mag)}
+
+  .cards{display:grid;gap:16px}
+  .prog{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.2s}
+  .prog:hover{border-color:var(--line2)}
+  .prog .top{display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer}
+  .tag{flex:none;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:99px;font-weight:700}
+  .tag.inst{background:rgba(31,109,255,.16);color:#7fa8ff}
+  .tag.hp{background:rgba(224,38,154,.16);color:#ff7fc4}
+  .prog .top .tt{flex:1}
+  .prog .day{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.06em}
+  .prog h3{font-size:1.18rem;font-weight:700;margin-top:3px}
+  .chev{color:var(--faint);font-size:1.2rem;transition:.2s}
+  .prog.open .chev{transform:rotate(180deg)}
+  .body{max-height:0;overflow:hidden;transition:max-height .32s ease}
+  .prog.open .body{max-height:520px}
+  .body .in{padding:0 22px 22px;color:var(--mut);font-size:.98rem}
+  .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}
+  .facts span{font-family:var(--mono);font-size:.78rem;color:var(--mut)}
+  .facts b{color:var(--tx)}
+
+  .price{margin-top:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:16px}
+  .price .amt{font-size:1.9rem;font-weight:800}.price .amt small{font-size:.9rem;color:var(--mut);font-weight:400}
+  .price .by{font-family:var(--mono);font-size:.68rem;color:var(--faint);text-transform:uppercase;letter-spacing:.1em}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--mag),var(--cyan));color:#0b0e17;font-weight:800;padding:12px 22px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;font-size:.95rem}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.ghost{background:none;color:var(--tx);border:1px solid var(--line2)}
+
+  .speaker{display:flex;align-items:center;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .av{width:82px;height:82px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--mag),var(--blue));display:grid;place-items:center;font-size:30px;font-weight:800}
+  .speaker .n{font-size:1.35rem;font-weight:800}.speaker .r{color:var(--mut);margin-top:3px}
+
+  .cta{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line2);border-radius:20px;padding:40px 28px;text-align:center}
+  .cta h2{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800;margin-bottom:12px}
+  .cta p{color:var(--mut);max-width:520px;margin:0 auto 22px}
+  .who2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .pill{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--mut);border:1px solid var(--line2);border-radius:99px;padding:6px 13px}
+  footer{padding:30px 0 56px;text-align:center;color:var(--faint);font-size:.78rem;font-family:var(--mono)}
+  .draftnote{background:rgba(255,180,84,.1);border:1px solid rgba(255,180,84,.4);border-radius:12px;padding:12px 16px;color:#ffd79a;font-size:.86rem;margin:18px 0}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+
+<div class="ribbon"><i></i><i></i><i></i></div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">BLO<span>QUE</span></div>
+    <div class="host">Programa en Club de Industriales de Querétaro</div>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow">Semana del 21 al 25 de septiembre · 2026</div>
+    <h1>Inteligencia Artificial <span class="grad">para la industria</span></h1>
+    <p>Una conferencia abierta y un curso intensivo para llevar a la comunidad industrial de Querétaro del concepto a la implementación de agentes de IA.</p>
+
+    <div class="count" id="count">
+      <div class="cell"><div class="n" id="d">--</div><div class="l">días</div></div>
+      <div class="cell"><div class="n" id="h">--</div><div class="l">horas</div></div>
+      <div class="cell"><div class="n" id="m">--</div><div class="l">min</div></div>
+      <div class="cell"><div class="n" id="s">--</div><div class="l">seg</div></div>
+    </div>
+    <div class="whenline" id="whenline">Cuenta regresiva al lunes 21 de septiembre</div>
+    <div class="draftnote">Borrador para revisión de Mario. Ajusta el precio, la duración y lo que haga falta del curso. Precio tomado de tu cifra (459 USD), lo dejé intacto por confirmar formato (por persona / total).</div>
+  </div>
+
+  <section>
+    <div class="sh">
+      <div class="eyebrow">El programa</div>
+      <h2>Dos formatos, una semana</h2>
+    </div>
+    <div class="cards">
+      <div class="prog open" data-prog>
+        <div class="top" data-toggle>
+          <span class="tag inst">Abierta · Institucional</span>
+          <div class="tt"><div class="day">Lunes 21 de septiembre</div><h3>Conferencia magistral: IA para la industria</h3></div>
+          <span class="chev">▾</span>
+        </div>
+        <div class="body"><div class="in">
+          Sesión de divulgación abierta a los socios del Club. Fundamentos de la IA, casos reales y las oportunidades que están redefiniendo la productividad del sector. Impulsada por BLOQUE y la Secretaría de Innovación y Tecnología.
+          <div class="facts"><span><b>Formato:</b> conferencia</span><span><b>Duración:</b> ~90 min</span><span><b>Cupo:</b> auditorio</span><span><b>Acceso:</b> abierto a socios</span></div>
+        </div></div>
+      </div>
+
+      <div class="prog" data-prog>
+        <div class="top" data-toggle>
+          <span class="tag hp">Curso · Hotlum Powell</span>
+          <div class="tt"><div class="day">Jueves 24 y viernes 25 de septiembre</div><h3>Curso intensivo: Agentes de Inteligencia Artificial</h3></div>
+          <span class="chev">▾</span>
+        </div>
+        <div class="body"><div class="in">
+          Programa práctico de grupo reducido, impartido por Hotlum Powell. De los conceptos a la implementación real de agentes en la operación de cada participante. Incluye acompañamiento.
+          <div class="facts"><span><b>Duración:</b> 8 a 12 h</span><span><b>Grupo:</b> 20 a 30 personas</span><span><b>Nivel:</b> práctico</span></div>
+          <div class="price">
+            <div><div class="by">Inversión por persona</div><div class="amt">$459 <small>USD</small></div></div>
+            <a class="btn" href="#reservar">Reservar lugar</a>
+            <span class="by" style="color:var(--faint)">cupo limitado</span>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><div class="eyebrow">Quién lo imparte</div><h2>El experto</h2></div>
+    <div class="speaker">
+      <div class="av">MV</div>
+      <div><div class="n">Mario Valle</div><div class="r">Especialista en Inteligencia Artificial · trayectoria en Silicon Valley</div></div>
+    </div>
+  </section>
+
+  <section id="reservar">
+    <div class="cta">
+      <div class="eyebrow grad">Aparta tu lugar</div>
+      <h2>Más de mes y medio para convocar. Empecemos ya.</h2>
+      <p>Fechas confirmadas la semana del 21 de septiembre en el Club de Industriales de Querétaro. Cupo limitado para el curso intensivo.</p>
+      <a class="btn" href="#">Quiero registrarme</a>
+      <div class="who2">
+        <span class="pill">Conferencia: BLOQUE · SIT</span>
+        <span class="pill">Curso: Hotlum Powell</span>
+        <span class="pill">Sede: Club de Industriales de Querétaro</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>Borrador de trabajo · Programa IA Club de Industriales · Septiembre 2026</footer>
+</div>
+
+<script>
+(function(){
+  // expandable program cards
+  document.querySelectorAll('[data-toggle]').forEach(function(t){
+    t.addEventListener('click',function(){ t.closest('[data-prog]').classList.toggle('open'); });
+  });
+  // countdown to 2026-09-21 09:00 local
+  var target=new Date(2026,8,21,9,0,0).getTime();
+  function pad(n){return String(n).padStart(2,'0');}
+  function tick(){
+    var now=new Date().getTime(), diff=Math.max(0,target-now);
+    var d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
+    document.getElementById('d').textContent=d;
+    document.getElementById('h').textContent=pad(h);
+    document.getElementById('m').textContent=pad(m);
+    document.getElementById('s').textContent=pad(s);
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
