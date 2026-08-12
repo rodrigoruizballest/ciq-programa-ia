@@ -51,7 +51,13 @@
   .chev{color:var(--faint);font-size:1.2rem;transition:.2s}
   .prog.open .chev{transform:rotate(180deg)}
   .body{max-height:0;overflow:hidden;transition:max-height .32s ease}
-  .prog.open .body{max-height:520px}
+  .prog.open .body{max-height:900px}
+  .body .in ul.lst{margin:14px 0 0;padding-left:18px}
+  .body .in ul.lst li{margin:5px 0;color:var(--mut);font-size:.92rem}
+  .body .in h4{color:var(--tx);font-size:.95rem;margin-top:4px}
+  .daygrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px}
+  @media(max-width:640px){.daygrid{grid-template-columns:1fr}}
+  .tag.acc{background:rgba(255,180,84,.16);color:var(--gold)}
   .body .in{padding:0 22px 22px;color:var(--mut);font-size:.98rem}
   .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}
   .facts span{font-family:var(--mono);font-size:.78rem;color:var(--mut)}
@@ -89,7 +95,7 @@
   <div class="hero">
     <div class="eyebrow">Semana del 21 al 25 de septiembre · 2026</div>
     <h1>Inteligencia Artificial <span class="grad">para la industria</span></h1>
-    <p>Una conferencia abierta y un curso intensivo para llevar a la comunidad industrial de Querétaro del concepto a la implementación de agentes de IA.</p>
+    <p>Una sesión abierta y un taller ejecutivo para llevar a la comunidad industrial de Querétaro del concepto a la implementación de agentes de IA.</p>
 
     <div class="count" id="count">
       <div class="cell"><div class="n" id="d">--</div><div class="l">días</div></div>
@@ -98,7 +104,7 @@
       <div class="cell"><div class="n" id="s">--</div><div class="l">seg</div></div>
     </div>
     <div class="whenline" id="whenline">Cuenta regresiva al lunes 21 de septiembre</div>
-    <div class="draftnote">Borrador para revisión de Mario. Ajusta el precio, la duración y lo que haga falta del curso. Precio tomado de tu cifra (459 USD), lo dejé intacto por confirmar formato (por persona / total).</div>
+    <div class="draftnote">Estructura y precio integrados de tu presentación previa, Mario (Sesión Abierta 2 h + Taller Ejecutivo 2 días de 4 h, 459 USD por persona, desde 10, más Acompañamiento). Dime si ajusto algo.</div>
   </div>
 
   <section>
@@ -109,30 +115,50 @@
     <div class="cards">
       <div class="prog open" data-prog>
         <div class="top" data-toggle>
-          <span class="tag inst">Abierta · Institucional</span>
-          <div class="tt"><div class="day">Lunes 21 de septiembre</div><h3>Conferencia magistral: IA para la industria</h3></div>
+          <span class="tag inst">Sesión abierta · Sin costo</span>
+          <div class="tt"><div class="day">Lunes 21 de septiembre · 2 horas</div><h3>Sesión Abierta: IA para la industria</h3></div>
           <span class="chev">▾</span>
         </div>
         <div class="body"><div class="in">
-          Sesión de divulgación abierta a los socios del Club. Fundamentos de la IA, casos reales y las oportunidades que están redefiniendo la productividad del sector. Impulsada por BLOQUE y la Secretaría de Innovación y Tecnología.
-          <div class="facts"><span><b>Formato:</b> conferencia</span><span><b>Duración:</b> ~90 min</span><span><b>Cupo:</b> auditorio</span><span><b>Acceso:</b> abierto a socios</span></div>
+          Formato conferencia para la sala que el Club convoque. Demostración en vivo y criterio para detectar dónde se van las horas. Impulsada por BLOQUE y la Secretaría de Innovación y Tecnología.
+          <div class="facts"><span><b>Duración:</b> 2 horas</span><span><b>Costo:</b> sin costo</span><span><b>Cupo:</b> quórum abierto</span></div>
+          <ul class="lst">
+            <li>Mapa para detectar dónde pierden horas</li>
+            <li>Guía para evaluar proveedores de IA sin humo</li>
+            <li>Criterio para saber qué automatizar primero</li>
+            <li>Registro preferente al Taller Ejecutivo</li>
+          </ul>
         </div></div>
       </div>
 
       <div class="prog" data-prog>
         <div class="top" data-toggle>
-          <span class="tag hp">Curso · Hotlum Powell</span>
-          <div class="tt"><div class="day">Jueves 24 y viernes 25 de septiembre</div><h3>Curso intensivo: Agentes de Inteligencia Artificial</h3></div>
+          <span class="tag hp">Taller Ejecutivo · Hotlum Powell</span>
+          <div class="tt"><div class="day">Jueves 24 y viernes 25 · 2 días de 4 h c/u</div><h3>Taller Ejecutivo: diagnóstico de tu operación</h3></div>
           <span class="chev">▾</span>
         </div>
         <div class="body"><div class="in">
-          Programa práctico de grupo reducido, impartido por Hotlum Powell. De los conceptos a la implementación real de agentes en la operación de cada participante. Incluye acompañamiento.
-          <div class="facts"><span><b>Duración:</b> 8 a 12 h</span><span><b>Grupo:</b> 20 a 30 personas</span><span><b>Nivel:</b> práctico</span></div>
+          Cada asistente sale con el diagnóstico de su propia operación y un caso de negocio que puede defender. El grupo se abre con un mínimo de 10 participantes.
+          <div class="daygrid">
+            <div><h4>Día 1 · Diagnóstico</h4><ul class="lst"><li>Inventario de procesos con horas y costo real</li><li>Matriz de prioridad: impacto contra dificultad</li><li>Práctica: exprimir el ChatGPT que ya paga</li><li>Dónde topa una herramienta de consumo</li></ul></div>
+            <div><h4>Día 2 · Decisión</h4><ul class="lst"><li>Caso de negocio con ROI de tu propio proceso</li><li>Reglas de gobernanza y seguridad de datos</li><li>Criterios para evaluar y contratar proveedores</li><li>Plan de adopción a 90 días para tu equipo</li></ul></div>
+          </div>
           <div class="price">
             <div><div class="by">Inversión por persona</div><div class="amt">$459 <small>USD</small></div></div>
             <a class="btn" href="#reservar">Reservar lugar</a>
-            <span class="by" style="color:var(--faint)">cupo limitado</span>
+            <span class="by" style="color:var(--faint)">cupo desde 10 personas</span>
           </div>
+        </div></div>
+      </div>
+
+      <div class="prog" data-prog>
+        <div class="top" data-toggle>
+          <span class="tag acc">Acompañamiento · A la medida</span>
+          <div class="tt"><div class="day">Para quien decida implementar</div><h3>Acompañamiento: lo construimos y lo operamos</h3></div>
+          <span class="chev">▾</span>
+        </div>
+        <div class="body"><div class="in">
+          El Taller define qué conviene automatizar. A partir de ahí, Hotlum Powell construye el agente o el equipo y lo pone a operar en tu empresa. Proyecto a la medida según alcance.
         </div></div>
       </div>
     </div>
@@ -154,7 +180,7 @@
       <a class="btn" href="#">Quiero registrarme</a>
       <div class="who2">
         <span class="pill">Conferencia: BLOQUE · SIT</span>
-        <span class="pill">Curso: Hotlum Powell</span>
+        <span class="pill">Taller: Hotlum Powell</span>
         <span class="pill">Sede: Club de Industriales de Querétaro</span>
       </div>
     </div>
